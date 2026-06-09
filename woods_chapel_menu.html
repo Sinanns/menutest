@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wood's Chapel BBQ – Tex Mex Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:wght@400;600&family=Oswald:wght@400;600;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #f5f0e8;
+    --rust: #c0392b;
+    --dark: #1a1a1a;
+    --mid: #4a3728;
+    --light-rust: #e8d5c0;
+  }
+
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'Source Serif 4', serif;
+    min-height: 100vh;
+  }
+
+  /* LANGUAGE SWITCHER */
+  .lang-bar {
+    background: var(--rust);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .lang-bar span {
+    color: var(--cream);
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-right: 6px;
+  }
+  .lang-btn {
+    background: transparent;
+    border: 1.5px solid rgba(245,240,232,0.5);
+    color: var(--cream);
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    padding: 4px 12px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background 0.2s, border-color 0.2s;
+    border-radius: 2px;
+  }
+  .lang-btn:hover, .lang-btn.active {
+    background: rgba(245,240,232,0.15);
+    border-color: var(--cream);
+  }
+  .lang-btn.active {
+    background: var(--cream);
+    color: var(--rust);
+    font-weight: 700;
+  }
+
+  /* MENU WRAPPER */
+  .menu-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 16px 40px;
+  }
+
+  /* TOP BAR */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0 4px;
+    border-bottom: 2px solid var(--rust);
+  }
+  .top-bar .handle, .top-bar .website {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--rust);
+  }
+  .top-bar .address {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--mid);
+    text-transform: uppercase;
+  }
+
+  /* HERO TITLE */
+  .hero {
+    text-align: center;
+    padding: 14px 0 8px;
+    border-bottom: 3px double var(--rust);
+    position: relative;
+  }
+  .hero .tex-mex-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+  }
+  .hero .word-tex, .hero .word-mex {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(36px, 7vw, 64px);
+    font-weight: 700;
+    color: var(--rust);
+    letter-spacing: 3px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .star { color: var(--rust); font-size: 0.6em; }
+  .hero .chapel-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+    padding: 0 12px;
+  }
+  .hero .woods {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(13px, 2.5vw, 20px);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--dark);
+  }
+  .hero .chapel {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 6vw, 56px);
+    font-weight: 900;
+    color: var(--dark);
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+  .hero .bbq {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(13px, 2.5vw, 20px);
+    letter-spacing: 4px;
+    color: var(--dark);
+  }
+
+  /* TWO COLUMN LAYOUT */
+  .menu-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 28px;
+    margin-top: 16px;
+  }
+  @media (max-width: 620px) {
+    .menu-cols { grid-template-columns: 1fr; }
+  }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 18px;
+  }
+  .section-header {
+    background: var(--rust);
+    color: var(--cream);
+    text-align: center;
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(16px, 2.5vw, 20px);
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    margin-bottom: 10px;
+    border-radius: 3px;
+  }
+  .section-sub {
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-align: center;
+    margin-bottom: 8px;
+    opacity: 0.8;
+  }
+
+  /* MENU ITEMS */
+  .item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+  .item-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--dark);
+    white-space: nowrap;
+  }
+  .item-dots {
+    flex: 1;
+    border-bottom: 1px dotted #aaa;
+    margin: 0 4px;
+    margin-bottom: 3px;
+  }
+  .item-price {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--dark);
+    white-space: nowrap;
+  }
+  .item-desc {
+    font-family: 'Source Serif 4', serif;
+    font-size: 11px;
+    color: var(--mid);
+    font-style: italic;
+    margin-top: 1px;
+    margin-bottom: 5px;
+    line-height: 1.4;
+  }
+  .item-add {
+    font-size: 10px;
+    color: #666;
+    font-style: normal;
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 0.5px;
+  }
+
+  /* ALL THE WAY BOX */
+  .atw-box {
+    border: 1.5px solid var(--rust);
+    border-radius: 4px;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    background: rgba(192,57,43,0.04);
+  }
+  .atw-title {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--rust);
+    margin-bottom: 4px;
+  }
+  .atw-desc {
+    font-size: 11px;
+    color: var(--mid);
+    font-style: italic;
+    margin-bottom: 3px;
+    line-height: 1.4;
+  }
+  .atw-price {
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--dark);
+  }
+  .sides-choice {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--rust);
+    text-transform: uppercase;
+    margin: 6px 0 8px;
+  }
+
+  /* DESSERTS */
+  .desserts-bar {
+    text-align: center;
+    font-family: 'Source Serif 4', serif;
+    font-size: 11px;
+    font-style: italic;
+    color: var(--mid);
+    border-top: 1px solid #ccc;
+    padding-top: 8px;
+    margin-top: 4px;
+  }
+  .desserts-bar strong {
+    font-family: 'Oswald', sans-serif;
+    font-style: normal;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--rust);
+    text-transform: uppercase;
+    margin-right: 4px;
+  }
+
+  /* DISCLAIMER */
+  .disclaimer {
+    text-align: center;
+    font-size: 9px;
+    color: #999;
+    padding-top: 10px;
+    line-height: 1.5;
+    border-top: 1px solid #ddd;
+    margin-top: 16px;
+  }
+
+  /* SPECIALS highlight */
+  .specials-box { border-left: 3px solid var(--rust); padding-left: 8px; }
+
+  /* divider */
+  .divider {
+    border: none;
+    border-top: 1.5px solid var(--rust);
+    margin: 10px 0;
+    opacity: 0.3;
+  }
+</style>
+</head>
+<body>
+
+<div class="lang-bar">
+  <span data-i18n="lang_label">Language:</span>
+  <button class="lang-btn active" onclick="setLang('en')">EN</button>
+  <button class="lang-btn" onclick="setLang('fr')">FR</button>
+  <button class="lang-btn" onclick="setLang('es')">ES</button>
+  <button class="lang-btn" onclick="setLang('ru')">RU</button>
+</div>
+
+<div class="menu-wrap">
+
+  <div class="top-bar">
+    <span class="handle">@woodschapelbbq</span>
+    <span class="address">Summerhill – 85 Georgia Avenue</span>
+    <span class="website">woodschapelbbq.com</span>
+  </div>
+
+  <div class="hero">
+    <div class="tex-mex-row">
+      <div class="word-tex"><span class="star">★</span> TEX</div>
+      <div class="chapel-block">
+        <div class="woods">Wood's</div>
+        <div class="chapel">Chapel</div>
+        <div class="bbq">BBQ</div>
+      </div>
+      <div class="word-mex">MEX <span class="star">★</span></div>
+    </div>
+  </div>
+
+  <div class="menu-cols">
+
+    <!-- LEFT COLUMN -->
+    <div>
+
+      <!-- SHARES -->
+      <div class="section">
+        <div class="section-header" data-i18n="shares_title">Shares</div>
+
+        <div class="item">
+          <span class="item-name" data-i18n="tater_name">Tater Tot Bravas</span>
+          <span class="item-dots"></span>
+          <span class="item-price">$8</span>
+        </div>
+
+        <div class="item">
+          <span class="item-name" data-i18n="wings_name">Smoked Wings</span>
+          <span class="item-dots"></span>
+          <span class="item-price">$14</span>
+        </div>
+        <div class="item-desc" data-i18n="wings_desc">six wings, jalapeño ranch</div>
+
+        <div class="item">
+          <span class="item-name" data-i18n="nachos_name">Nachos</span>
+          <span class="item-dots"></span>
+          <span class="item-price">$10</span>
+        </div>
+        <div class="item-desc"><span data-i18n="nachos_desc">chili beans, queso, pico, sour cream, jalapeño, cilantro, fire sauce</span><br>
+          <span class="item-add" data-i18n="nachos_add">add chicken +$1 / pork +$3 / beef +$5</span>
+        </div>
+
+        <div class="item">
+          <span class="item-name" data-i18n="salsa_name">Salsa &amp; Chips</span>
+          <span class="item-dots"></span>
+          <span class="item-price">$4</span>
+        </div>
+
+        <div class="item">
+          <span class="item-name" data-i18n="guac_name">Guacamole &amp; Chips</span>
+          <span class="item-dots"></span>
+          <span class="item-price">$8</span>
+        </div>
+
+        <div class="item">
+          <span class="item-name" data-i18n="tres_name">Three Amigos</span>
+          <span class="item-dots"></span>
+          <span class="item-price">$14</span>
+        </div>
+        <div class="item-desc" data-i18n="tres_desc">salsa, queso, guacamole, chips</div>
+      </div>
+
+      <!-- TEX SANDWICHES -->
+      <div class="section">
+        <div class="section-header" data-i18n="tex_title">TEX Sandwiches</div>
+        <div class="section-sub" data-i18n="tex_sub">on Texas Toast Bread Bun</div>
+
+        <div class="item">
+          <span class="item-name" data-i18n="smoked_turkey_name">Smoked Turkey</span>
+          <span class="item-dots"></span>
+          <span class="item-price">$9</span>
+        </div>
+        <div class="item-desc" data-i18n="smoked_turkey_desc">tex mex slaw</div>
+
+        <div class="item">
+          <span class="item-name" data-i18n="chop_pork_name">Chopped Pork</span>
+          <span class="item-dots"></span>
+          <span class="item-price">$9</span>
+        </div>
+        <div class="item-desc" data-i18n="chop_pork_desc">pickles, hog mop</div>
+
+        <div class="item">
+          <span class="item-name" data-i18n="chop_beef_name">Chopped Beef</span>
+          <span class="item-dots"></span>
+          <span class="item-price">$10</span>
+        </div>
+        <div class="item-desc" data-i18n="chop_beef_desc">pickles, bbq sauce</div>
+
+        <div class="item">
+          <span class="item-name" data-i18n="brisket_name">Brisket Grilled Cheese</span>
+          <span class="item-dots"></span>
+          <span class="item-price">$14</span>
+        </div>
+        <div class="item-desc" data-i18n="brisket_desc">fontina, cherry tomatoes, garlic aioli</div>
+      </div>
+
+      <!-- SMOKED MEATS -->
+      <div class="section">
+        <div class="section-header" data-i18n="meats_title">Smoked Meats</div>
+
+        <div class="atw-box">
+          <div class="atw-title" data-i18n="atw_title">All the Way…</div>
+          <div class="atw-desc" data-i18n="atw_desc">cilantro rice, cowboy beans, onion, jalapeño, salsa, 3 flour tortillas</div>
+          <div class="atw-price" data-i18n="atw_price">+$7</div>
+        </div>
+
+        <div class="sides-choice" data-i18n="sides_choice">Add Choice of Two Sides… +$6</div>
+
+        <div class="item">
+          <span class="item-name" data-i18n="half_chicken">1/2 Chicken Al Carbon</span>
+          <span class="item-dots"></span>
+          <span class="item-price">$12</span>
+        </div>
+        <div class="item">
+          <span class="item-name" data-i18n="sliced_turkey">1/2# Sliced Turkey</span>
+          <span class="item-dots"></span>
+          <span class="item-price">$12</span>
+        </div>
+        <div class="item">
+          <span class="item-name" data-i18n="pulled_pork">1/3# Pulled Pork</span>
+          <span class="item-dots"></span>
+          <span class="item-price">$10</span>
+        </div>
+        <div class="item">
+          <span class="item-name" data-i18n="chop_beef_m">1/3# Chopped Beef</span>
+          <span class="item-dots"></span>
+          <span class="item-price">$12</span>
+        </div>
+        <div class="item">
+          <span class="item-name" data-i18n="sliced_brisket">1/3# Sliced Brisket</span>
+          <span class="item-dots"></span>
+          <span class="item-price">$14</span>
+        </div>
+        <div class="item">
+          <span class="item-name" data-i18n="pork_ribs">3/4 Rack Pork Ribs</span>
+          <span class="item-dots"></span>
+          <span class="item-price">$22</span>
+        </div>
+        <div class="item">
+          <span class="item-name" data-i18n="sausage">Sausage Link</span>
+          <span class="item-dots"></span>
+          <span class="item-price">$8</span>
+        </div>
+        <div class="item-desc" data-i18n="sausage_desc">Poblano &amp; Chihuahua Cheese</div>
+
+        <div class="desserts-bar">
+          <strong data-i18n="desserts_label">Desserts</strong>
+          <span data-i18n="desserts_items">Tres Leches Cake, Churro Cake or Cinnamon Chili Chocolate Chip Cookie</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div>
+
+      <!-- SPECIALS -->
+      <div class="section">
+        <div class="section-header" data-i18n="specials_title">Specials</div>
+
+        <div class="item specials-box">
+          <span class="item-name" data-i18n="gc_burrito_name">Green Chile Pork Burrito</span>
+          <span class="item-dots"></span>
+          <span class="item-price">$10</span>
+        </div>
+        <div class="item-desc" data-i18n="gc_burrito_desc">refried beans, rice, chihuahua cheese, tomatillo, jalapeños, pico de gallo</div>
+
+        <div class="item">
+          <span class="item-name" data-i18n="ench_name">Chicken Enchiladas</span>
+          <span class="item-dots"></span>
+          <span class="item-price">$14</span>
+        </div>
+        <div class="item-desc" data-i18n="ench_desc">christmas style, queso fresco, smoked cilantro rice &amp; refried beans</div>
+
+        <div class="item">
+          <span class="item-name" data-i18n="quesa_name">Quesadilla</span>
+          <span class="item-dots"></span>
+          <span class="item-price">$10</span>
+        </div>
+        <div class="item-desc"><span data-i18n="quesa_desc">rajas poblanas, tomatillo habanero salsa</span><br>
+          <span class="item-add" data-i18n="quesa_add">add chicken +$1 / pork +$3 / beef +$5 / mushroom +$3</span>
+        </div>
+
+        <div class="item">
+          <span class="item-name" data-i18n="kale_name">Kale Caesar</span>
+          <span class="item-dots"></span>
+          <span class="item-price">$12</span>
+        </div>
+        <div class="item-desc"><span data-i18n="kale_desc">tobacco onions, avocado, pumpkin seeds, cotija &amp; lime dressing</span><br>
+          <span class="item-add" data-i18n="kale_add">add chicken +$1 / pork +$3 / beef +$5 / turkey +$4</span>
+        </div>
+      </div>
+
+      <!-- MEX TACOS -->
+      <div class="section">
+        <div class="section-header" data-i18n="mex_title">MEX Two Tacos</div>
+        <div class="section-sub" data-i18n="mex_sub">on Housemade Flour Tortillas</div>
+
+        <div class="item">
+          <span class="item-name" data-i18n="smk_chicken_name">Smoked Chicken</span>
+          <span class="item-dots"></span>
+          <span class="item-price">$10</span>
+        </div>
+        <div class="item-desc" data-i18n="smk_chicken_desc">guacamole, onion, cilantro, salsa verde</div>
+
+        <div class="item">
+          <span class="item-name" data-i18n="carnitas_name">Pork Carnitas</span>
+          <span class="item-dots"></span>
+          <span class="item-price">$10</span>
+        </div>
+        <div class="item-desc" data-i18n="carnitas_desc">caramelized onions, cilantro, salsa verde</div>
+
+        <div class="item">
+          <span class="item-name" data-i18n="barbacoa_name">Beef Barbacoa</span>
+          <span class="item-dots"></span>
+          <span class="item-price">$11</span>
+        </div>
+        <div class="item-desc" data-i18n="barbacoa_desc">guacamole, onion, cilantro, salsa</div>
+
+        <div class="item">
+          <span class="item-name" data-i18n="mushroom_name">Mushroom</span>
+          <span class="item-dots"></span>
+          <span class="item-price">$9</span>
+        </div>
+        <div class="item-desc" data-i18n="mushroom_desc">rajas poblanas, queso fresco, cilantro</div>
+      </div>
+
+      <!-- SIDES -->
+      <div class="section">
+        <div class="section-header" data-i18n="sides_title">Sides</div>
+
+        <div class="item">
+          <span class="item-name" data-i18n="queso_mac">Queso Mac &amp; Cheese</span>
+          <span class="item-dots"></span>
+          <span class="item-price">$5</span>
+        </div>
+        <div class="item-desc" data-i18n="queso_mac_desc">chilies, flaming cheetos</div>
+
+        <div class="item">
+          <span class="item-name" data-i18n="cowboy_beans">Cowboy Beans</span>
+          <span class="item-dots"></span>
+          <span class="item-price">$5</span>
+        </div>
+        <div class="item-desc" data-i18n="cowboy_beans_desc">pinto beans, chorizo</div>
+
+        <div class="item">
+          <span class="item-name" data-i18n="esquites_name">Esquites</span>
+          <span class="item-dots"></span>
+          <span class="item-price">$5</span>
+        </div>
+        <div class="item-desc" data-i18n="esquites_desc">creamed corn, morita mayo, cotija, scallions</div>
+
+        <div class="item">
+          <span class="item-name" data-i18n="cab_slaw">Spicy Cabbage Slaw</span>
+          <span class="item-dots"></span>
+          <span class="item-price">$4</span>
+        </div>
+        <div class="item-desc" data-i18n="cab_slaw_desc">charred cabbage, jalapeño, tortilla strips</div>
+
+        <div class="item">
+          <span class="item-name" data-i18n="cil_rice">Cilantro Rice</span>
+          <span class="item-dots"></span>
+          <span class="item-price">$4</span>
+        </div>
+        <div class="item-desc" data-i18n="cil_rice_desc">pico de gallo</div>
+
+        <div class="item">
+          <span class="item-name" data-i18n="red_fries">Red Fry Fries</span>
+          <span class="item-dots"></span>
+          <span class="item-price">$4</span>
+        </div>
+
+        <div class="item">
+          <span class="item-name" data-i18n="kale_c">Kale Caesarita</span>
+          <span class="item-dots"></span>
+          <span class="item-price">$4</span>
+        </div>
+
+        <div class="item">
+          <span class="item-name" data-i18n="cornbread_name">Honey Butter Cornbread</span>
+          <span class="item-dots"></span>
+          <span class="item-price">$3</span>
+        </div>
+
+        <div class="item">
+          <span class="item-name" data-i18n="flour_tort">Housemade Flour Tortillas (3)</span>
+          <span class="item-dots"></span>
+          <span class="item-price">$3</span>
+        </div>
+
+        <div class="item">
+          <span class="item-name" data-i18n="corn_tort">Corn Tortillas (3)</span>
+          <span class="item-dots"></span>
+          <span class="item-price">$2</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="disclaimer" data-i18n="disclaimer">
+    * The consumption of raw or undercooked foods such as meat, poultry, fish, shellfish and eggs which contain harmful bacteria, may cause serious illness or death.
+  </div>
+
+</div>
+
+<script>
+const translations = {
+  en: {
+    lang_label: "Language:",
+    shares_title: "Shares",
+    tater_name: "Tater Tot Bravas",
+    wings_name: "Smoked Wings",
+    wings_desc: "six wings, jalapeño ranch",
+    nachos_name: "Nachos",
+    nachos_desc: "chili beans, queso, pico, sour cream, jalapeño, cilantro, fire sauce",
+    nachos_add: "add chicken +$1 / pork +$3 / beef +$5",
+    salsa_name: "Salsa & Chips",
+    guac_name: "Guacamole & Chips",
+    tres_name: "Three Amigos",
+    tres_desc: "salsa, queso, guacamole, chips",
+    tex_title: "TEX Sandwiches",
+    tex_sub: "on Texas Toast Bread Bun",
+    smoked_turkey_name: "Smoked Turkey",
+    smoked_turkey_desc: "tex mex slaw",
+    chop_pork_name: "Chopped Pork",
+    chop_pork_desc: "pickles, hog mop",
+    chop_beef_name: "Chopped Beef",
+    chop_beef_desc: "pickles, bbq sauce",
+    brisket_name: "Brisket Grilled Cheese",
+    brisket_desc: "fontina, cherry tomatoes, garlic aioli",
+    meats_title: "Smoked Meats",
+    atw_title: "All the Way…",
+    atw_desc: "cilantro rice, cowboy beans, onion, jalapeño, salsa, 3 flour tortillas",
+    atw_price: "+$7",
+    sides_choice: "Add Choice of Two Sides… +$6",
+    half_chicken: "1/2 Chicken Al Carbon",
+    sliced_turkey: "1/2# Sliced Turkey",
+    pulled_pork: "1/3# Pulled Pork",
+    chop_beef_m: "1/3# Chopped Beef",
+    sliced_brisket: "1/3# Sliced Brisket",
+    pork_ribs: "3/4 Rack Pork Ribs",
+    sausage: "Sausage Link",
+    sausage_desc: "Poblano & Chihuahua Cheese",
+    desserts_label: "Desserts",
+    desserts_items: "Tres Leches Cake, Churro Cake or Cinnamon Chili Chocolate Chip Cookie",
+    specials_title: "Specials",
+    gc_burrito_name: "Green Chile Pork Burrito",
+    gc_burrito_desc: "refried beans, rice, chihuahua cheese, tomatillo, jalapeños, pico de gallo",
+    ench_name: "Chicken Enchiladas",
+    ench_desc: "christmas style, queso fresco, smoked cilantro rice & refried beans",
+    quesa_name: "Quesadilla",
+    quesa_desc: "rajas poblanas, tomatillo habanero salsa",
+    quesa_add: "add chicken +$1 / pork +$3 / beef +$5 / mushroom +$3",
+    kale_name: "Kale Caesar",
+    kale_desc: "tobacco onions, avocado, pumpkin seeds, cotija & lime dressing",
+    kale_add: "add chicken +$1 / pork +$3 / beef +$5 / turkey +$4",
+    mex_title: "MEX Two Tacos",
+    mex_sub: "on Housemade Flour Tortillas",
+    smk_chicken_name: "Smoked Chicken",
+    smk_chicken_desc: "guacamole, onion, cilantro, salsa verde",
+    carnitas_name: "Pork Carnitas",
+    carnitas_desc: "caramelized onions, cilantro, salsa verde",
+    barbacoa_name: "Beef Barbacoa",
+    barbacoa_desc: "guacamole, onion, cilantro, salsa",
+    mushroom_name: "Mushroom",
+    mushroom_desc: "rajas poblanas, queso fresco, cilantro",
+    sides_title: "Sides",
+    queso_mac: "Queso Mac & Cheese",
+    queso_mac_desc: "chilies, flaming cheetos",
+    cowboy_beans: "Cowboy Beans",
+    cowboy_beans_desc: "pinto beans, chorizo",
+    esquites_name: "Esquites",
+    esquites_desc: "creamed corn, morita mayo, cotija, scallions",
+    cab_slaw: "Spicy Cabbage Slaw",
+    cab_slaw_desc: "charred cabbage, jalapeño, tortilla strips",
+    cil_rice: "Cilantro Rice",
+    cil_rice_desc: "pico de gallo",
+    red_fries: "Red Fry Fries",
+    kale_c: "Kale Caesarita",
+    cornbread_name: "Honey Butter Cornbread",
+    flour_tort: "Housemade Flour Tortillas (3)",
+    corn_tort: "Corn Tortillas (3)",
+    disclaimer: "* The consumption of raw or undercooked foods such as meat, poultry, fish, shellfish and eggs which contain harmful bacteria, may cause serious illness or death."
+  },
+  fr: {
+    lang_label: "Langue :",
+    shares_title: "À Partager",
+    tater_name: "Bravas de Pommes Noisettes",
+    wings_name: "Ailes Fumées",
+    wings_desc: "six ailes, ranch jalapeño",
+    nachos_name: "Nachos",
+    nachos_desc: "haricots épicés, queso, pico, crème fraîche, jalapeño, coriandre, sauce piquante",
+    nachos_add: "ajouter poulet +1$ / porc +3$ / bœuf +5$",
+    salsa_name: "Salsa & Chips",
+    guac_name: "Guacamole & Chips",
+    tres_name: "Les Trois Amis",
+    tres_desc: "salsa, queso, guacamole, chips",
+    tex_title: "Sandwichs TEX",
+    tex_sub: "sur Pain Toast du Texas",
+    smoked_turkey_name: "Dinde Fumée",
+    smoked_turkey_desc: "salade tex mex",
+    chop_pork_name: "Porc Haché",
+    chop_pork_desc: "cornichons, sauce hog mop",
+    chop_beef_name: "Bœuf Haché",
+    chop_beef_desc: "cornichons, sauce bbq",
+    brisket_name: "Grilled Cheese Brisket",
+    brisket_desc: "fontina, tomates cerises, aïoli à l'ail",
+    meats_title: "Viandes Fumées",
+    atw_title: "À Fond…",
+    atw_desc: "riz à la coriandre, haricots cowboy, oignon, jalapeño, salsa, 3 tortillas de blé",
+    atw_price: "+7$",
+    sides_choice: "Choisissez Deux Accompagnements… +6$",
+    half_chicken: "1/2 Poulet Al Carbon",
+    sliced_turkey: "1/2# Dinde Tranchée",
+    pulled_pork: "1/3# Porc Effiloché",
+    chop_beef_m: "1/3# Bœuf Haché",
+    sliced_brisket: "1/3# Brisket Tranché",
+    pork_ribs: "3/4 Carré de Côtes de Porc",
+    sausage: "Saucisse",
+    sausage_desc: "Poblano & Fromage Chihuahua",
+    desserts_label: "Desserts",
+    desserts_items: "Gâteau Tres Leches, Gâteau Churro ou Cookie Chocolat Piment Cannelle",
+    specials_title: "Spécialités",
+    gc_burrito_name: "Burrito Porc Piment Vert",
+    gc_burrito_desc: "haricots frits, riz, fromage chihuahua, tomatillo, jalapeños, pico de gallo",
+    ench_name: "Enchiladas au Poulet",
+    ench_desc: "style noël, queso fresco, riz fumé à la coriandre & haricots frits",
+    quesa_name: "Quesadilla",
+    quesa_desc: "rajas poblanas, salsa tomatillo habanero",
+    quesa_add: "ajouter poulet +1$ / porc +3$ / bœuf +5$ / champignon +3$",
+    kale_name: "César au Chou Frisé",
+    kale_desc: "oignons frits, avocat, graines de courge, cotija & vinaigrette citron vert",
+    kale_add: "ajouter poulet +1$ / porc +3$ / bœuf +5$ / dinde +4$",
+    mex_title: "MEX Deux Tacos",
+    mex_sub: "sur Tortillas Maison",
+    smk_chicken_name: "Poulet Fumé",
+    smk_chicken_desc: "guacamole, oignon, coriandre, salsa verde",
+    carnitas_name: "Carnitas de Porc",
+    carnitas_desc: "oignons caramélisés, coriandre, salsa verde",
+    barbacoa_name: "Barbacoa de Bœuf",
+    barbacoa_desc: "guacamole, oignon, coriandre, salsa",
+    mushroom_name: "Champignon",
+    mushroom_desc: "rajas poblanas, queso fresco, coriandre",
+    sides_title: "Accompagnements",
+    queso_mac: "Mac & Cheese au Queso",
+    queso_mac_desc: "piments, cheetos enflammés",
+    cowboy_beans: "Haricots Cowboy",
+    cowboy_beans_desc: "haricots pinto, chorizo",
+    esquites_name: "Esquites",
+    esquites_desc: "maïs crémeux, mayo morita, cotija, oignons verts",
+    cab_slaw: "Salade de Chou Épicée",
+    cab_slaw_desc: "chou grillé, jalapeño, lanières de tortilla",
+    cil_rice: "Riz à la Coriandre",
+    cil_rice_desc: "pico de gallo",
+    red_fries: "Frites Rouge Feu",
+    kale_c: "Caesarita au Chou",
+    cornbread_name: "Pain de Maïs Beurre Miel",
+    flour_tort: "Tortillas Maison (3)",
+    corn_tort: "Tortillas de Maïs (3)",
+    disclaimer: "* La consommation d'aliments crus ou insuffisamment cuits tels que viande, volaille, poisson, fruits de mer et œufs contenant des bactéries nuisibles peut causer de graves maladies ou la mort."
+  },
+  es: {
+    lang_label: "Idioma:",
+    shares_title: "Para Compartir",
+    tater_name: "Tater Tots Bravas",
+    wings_name: "Alitas Ahumadas",
+    wings_desc: "seis alitas, ranch de jalapeño",
+    nachos_name: "Nachos",
+    nachos_desc: "frijoles con chile, queso, pico, crema, jalapeño, cilantro, salsa picante",
+    nachos_add: "agregar pollo +$1 / cerdo +$3 / res +$5",
+    salsa_name: "Salsa & Totopos",
+    guac_name: "Guacamole & Totopos",
+    tres_name: "Tres Amigos",
+    tres_desc: "salsa, queso, guacamole, totopos",
+    tex_title: "Sándwiches TEX",
+    tex_sub: "en Pan Tostado Texano",
+    smoked_turkey_name: "Pavo Ahumado",
+    smoked_turkey_desc: "ensalada tex mex",
+    chop_pork_name: "Cerdo Picado",
+    chop_pork_desc: "pepinillos, salsa hog mop",
+    chop_beef_name: "Res Picada",
+    chop_beef_desc: "pepinillos, salsa bbq",
+    brisket_name: "Queso Fundido con Brisket",
+    brisket_desc: "fontina, jitomates cherry, aioli de ajo",
+    meats_title: "Carnes Ahumadas",
+    atw_title: "Con Todo…",
+    atw_desc: "arroz con cilantro, frijoles vaqueros, cebolla, jalapeño, salsa, 3 tortillas de harina",
+    atw_price: "+$7",
+    sides_choice: "Elige Dos Guarniciones… +$6",
+    half_chicken: "1/2 Pollo al Carbón",
+    sliced_turkey: "1/2# Pavo Rebanado",
+    pulled_pork: "1/3# Cerdo Deshebrado",
+    chop_beef_m: "1/3# Res Picada",
+    sliced_brisket: "1/3# Brisket Rebanado",
+    pork_ribs: "3/4 Costillar de Cerdo",
+    sausage: "Chorizo Ahumado",
+    sausage_desc: "Poblano & Queso Chihuahua",
+    desserts_label: "Postres",
+    desserts_items: "Pastel Tres Leches, Pastel de Churro o Galleta de Choco-Chile-Canela",
+    specials_title: "Especiales",
+    gc_burrito_name: "Burrito de Cerdo con Chile Verde",
+    gc_burrito_desc: "frijoles refritos, arroz, queso chihuahua, tomatillo, jalapeños, pico de gallo",
+    ench_name: "Enchiladas de Pollo",
+    ench_desc: "estilo navideño, queso fresco, arroz ahumado con cilantro y frijoles refritos",
+    quesa_name: "Quesadilla",
+    quesa_desc: "rajas poblanas, salsa habanero con tomatillo",
+    quesa_add: "agregar pollo +$1 / cerdo +$3 / res +$5 / champiñón +$3",
+    kale_name: "César de Kale",
+    kale_desc: "cebollas doradas, aguacate, pepitas, cotija y aderezo de limón",
+    kale_add: "agregar pollo +$1 / cerdo +$3 / res +$5 / pavo +$4",
+    mex_title: "MEX Dos Tacos",
+    mex_sub: "en Tortillas de Harina Caseras",
+    smk_chicken_name: "Pollo Ahumado",
+    smk_chicken_desc: "guacamole, cebolla, cilantro, salsa verde",
+    carnitas_name: "Carnitas de Cerdo",
+    carnitas_desc: "cebolla caramelizada, cilantro, salsa verde",
+    barbacoa_name: "Barbacoa de Res",
+    barbacoa_desc: "guacamole, cebolla, cilantro, salsa",
+    mushroom_name: "Champiñones",
+    mushroom_desc: "rajas poblanas, queso fresco, cilantro",
+    sides_title: "Guarniciones",
+    queso_mac: "Mac & Cheese con Queso",
+    queso_mac_desc: "chiles, cheetos flameados",
+    cowboy_beans: "Frijoles Vaqueros",
+    cowboy_beans_desc: "frijoles pintos, chorizo",
+    esquites_name: "Esquites",
+    esquites_desc: "elote cremoso, mayonesa de morita, cotija, cebollitas",
+    cab_slaw: "Ensalada de Col Picante",
+    cab_slaw_desc: "col tatemada, jalapeño, tiras de tortilla",
+    cil_rice: "Arroz con Cilantro",
+    cil_rice_desc: "pico de gallo",
+    red_fries: "Papas Rojas Fritas",
+    kale_c: "Caesarita de Kale",
+    cornbread_name: "Pan de Maíz con Mantequilla y Miel",
+    flour_tort: "Tortillas de Harina Caseras (3)",
+    corn_tort: "Tortillas de Maíz (3)",
+    disclaimer: "* El consumo de alimentos crudos o poco cocidos como carne, aves, pescado, mariscos y huevos que contienen bacterias dañinas puede causar enfermedades graves o la muerte."
+  },
+  ru: {
+    lang_label: "Язык:",
+    shares_title: "На стол",
+    tater_name: "Картофельные шарики «Брас»",
+    wings_name: "Копчёные крылышки",
+    wings_desc: "шесть крылышек, соус ранч с халапеньо",
+    nachos_name: "Начос",
+    nachos_desc: "фасоль чили, кесо, пико, сметана, халапеньо, кинза, острый соус",
+    nachos_add: "добавить курицу +$1 / свинину +$3 / говядину +$5",
+    salsa_name: "Сальса и чипсы",
+    guac_name: "Гуакамоле и чипсы",
+    tres_name: "Три друга",
+    tres_desc: "сальса, кесо, гуакамоле, чипсы",
+    tex_title: "Сэндвичи TEX",
+    tex_sub: "на техасском тостовом хлебе",
+    smoked_turkey_name: "Копчёная индейка",
+    smoked_turkey_desc: "салат слоу по-техасски",
+    chop_pork_name: "Рубленая свинина",
+    chop_pork_desc: "маринованные огурчики, соус",
+    chop_beef_name: "Рубленая говядина",
+    chop_beef_desc: "маринованные огурчики, соус BBQ",
+    brisket_name: "Гриль-сэндвич с брискетом",
+    brisket_desc: "фонтина, черри томаты, чесночный айоли",
+    meats_title: "Копчёное мясо",
+    atw_title: "Всё включено…",
+    atw_desc: "рис с кинзой, ковбойская фасоль, лук, халапеньо, сальса, 3 мучные лепёшки",
+    atw_price: "+$7",
+    sides_choice: "Выберите два гарнира… +$6",
+    half_chicken: "1/2 курицы аль карбон",
+    sliced_turkey: "1/2# нарезанной индейки",
+    pulled_pork: "1/3# тушёной свинины",
+    chop_beef_m: "1/3# рубленой говядины",
+    sliced_brisket: "1/3# нарезанного брискета",
+    pork_ribs: "3/4 стойки свиных рёбрышек",
+    sausage: "Копчёная колбаска",
+    sausage_desc: "перец поблано и сыр чиуауа",
+    desserts_label: "Десерты",
+    desserts_items: "Торт Трес Лечес, торт Чурро или печенье с корицей, чили и шоколадом",
+    specials_title: "Специальное меню",
+    gc_burrito_name: "Буррито со свининой и зелёным чили",
+    gc_burrito_desc: "жареная фасоль, рис, сыр чиуауа, томатилло, халапеньо, пико де гальо",
+    ench_name: "Куриные энчилады",
+    ench_desc: "рождественский стиль, кесо фреско, копчёный рис с кинзой и жареная фасоль",
+    quesa_name: "Кесадилья",
+    quesa_desc: "рахас pobblanos, сальса из томатилло и хабанеро",
+    quesa_add: "добавить курицу +$1 / свинину +$3 / говядину +$5 / грибы +$3",
+    kale_name: "Цезарь из кейла",
+    kale_desc: "жареный лук, авокадо, тыквенные семечки, котиха и лаймовая заправка",
+    kale_add: "добавить курицу +$1 / свинину +$3 / говядину +$5 / индейку +$4",
+    mex_title: "MEX два тако",
+    mex_sub: "на домашних мучных лепёшках",
+    smk_chicken_name: "Копчёная курица",
+    smk_chicken_desc: "гуакамоле, лук, кинза, зелёная сальса",
+    carnitas_name: "Карнитас из свинины",
+    carnitas_desc: "карамелизированный лук, кинза, зелёная сальса",
+    barbacoa_name: "Барбакоа из говядины",
+    barbacoa_desc: "гуакамоле, лук, кинза, сальса",
+    mushroom_name: "Грибы",
+    mushroom_desc: "рахас поблано, кесо фреско, кинза",
+    sides_title: "Гарниры",
+    queso_mac: "Макароны с сыром кесо",
+    queso_mac_desc: "чили, острые чипсы",
+    cowboy_beans: "Ковбойская фасоль",
+    cowboy_beans_desc: "фасоль пинто, чоризо",
+    esquites_name: "Эскитес",
+    esquites_desc: "кремовая кукуруза, майонез морита, котиха, лук-перо",
+    cab_slaw: "Острый капустный салат",
+    cab_slaw_desc: "жжёная капуста, халапеньо, полоски тортильи",
+    cil_rice: "Рис с кинзой",
+    cil_rice_desc: "пико де гальо",
+    red_fries: "Красные жареные картофель",
+    kale_c: "Цезаритa из кейла",
+    cornbread_name: "Кукурузный хлеб с мёдом и маслом",
+    flour_tort: "Домашние мучные лепёшки (3)",
+    corn_tort: "Кукурузные лепёшки (3)",
+    disclaimer: "* Употребление сырых или недоваренных продуктов: мяса, птицы, рыбы, морепродуктов и яиц, содержащих вредные бактерии, может вызвать серьёзное заболевание или смерть."
+  }
+};
+
+let currentLang = 'en';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+  event.target.classList.add('active');
+
+  const t = translations[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) el.textContent = t[key];
+  });
+}
+</script>
+</body>
+</html>
